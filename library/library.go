@@ -22,7 +22,15 @@ func (libe *Library) AddBook(book Book) {
 }
 func (libe *Library) BorrowBook(id string) (Book, bool) {
 	book, ok := libe.Books[id]
-	return book, ok
+	if !ok {
+		return Book{}, false
+	}
+	if book.IsBorrowed {
+		return book, false
+	}
+	book.IsBorrowed = true
+	libe.Books[id] = book
+	return book, true
 }
 func (libe *Library) ListBooks() {
 	if len(libe.Books) == 0 {

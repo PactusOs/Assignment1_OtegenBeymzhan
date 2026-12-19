@@ -74,7 +74,15 @@ func main() {
 					fmt.Println("The Book has been planted")
 
 				case 2:
-					fmt.Println("Borrow book")
+					var id string
+					fmt.Println("Id of Book:")
+					fmt.Scanln(&id)
+					_, ok := libe.BorrowBook(id)
+					if ok {
+						fmt.Println("The Book has been borrowed")
+					} else {
+						fmt.Println("No book found")
+					}
 
 				case 3:
 					fmt.Println("Return book")
