@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/PactusOs/Assignment1_OtegenBeymzhan/company"
 	"github.com/PactusOs/Assignment1_OtegenBeymzhan/library"
 	"github.com/PactusOs/Assignment1_OtegenBeymzhan/shapes"
 )
@@ -120,7 +121,9 @@ func main() {
 			MyLibrary(libe)
 		case 2:
 			shapes.PrintShapes()
-		case 3, 4:
+		case 3:
+			company.MyCompany()
+		case 4:
 			fmt.Println(" ")
 		case 0:
 			return
