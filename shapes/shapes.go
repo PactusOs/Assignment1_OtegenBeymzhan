@@ -23,7 +23,7 @@ type Circle struct {
 	Radius float64
 }
 type Square struct {
-	Sidde float64
+	Side float64
 }
 
 func (rect Rectangle) Area() float64 {
@@ -39,10 +39,10 @@ func (c Circle) Perimeter() float64 {
 	return 2 * math.Pi * c.Radius
 }
 func (s Square) Area() float64 {
-	return s.Sidde * s.Sidde
+	return s.Side * s.Side
 }
 func (s Square) Perimeter() float64 {
-	return 4 * s.Sidde
+	return 4 * s.Side
 }
 func (t Triangle) Area() float64 {
 	p := t.Perimeter() / 2
@@ -57,7 +57,7 @@ func PrintShapes() {
 	list := []Shape{
 		Rectangle{Width: 3, Height: 4},
 		Circle{Radius: 1},
-		Square{Sidde: 2},
+		Square{Side: 2},
 		Triangle{SideA: 3, SideB: 4, SideC: 5},
 	}
 	for _, s := range list {
