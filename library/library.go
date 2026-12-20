@@ -3,7 +3,7 @@ package library
 import "fmt"
 
 type Book struct {
-	Id         string
+	ID         string
 	Title      string
 	Author     string
 	IsBorrowed bool
@@ -17,27 +17,43 @@ func NewLibrary() *Library {
 		Books: make(map[string]Book),
 	}
 }
-func (libe *Library) AddBook(book Book) {
-	libe.Books[book.Id] = book
+func (libe *Library) AddBook(book Book) error {
+	if _, exists := libe.Books[book.ID]; exists {
+		return fmt.Errorf("Book with id %s already exists", book.ID)
+	}
+	libe.Books[book.ID] = book
+	return nil
 }
-func (libe *Library) BorrowBook(id string) (Book, bool) {
+func (libe *Library) BorrowBook(id string) error {
 	book, ok := libe.Books[id]
 	if !ok {
-		return Book{}, false
+		return fmt.Errorf("No books %s found", id)
 	}
 	if book.IsBorrowed {
-		return book, false
+		return fmt.Errorf("the book %s already taken", id)
 	}
 	book.IsBorrowed = true
 	libe.Books[id] = book
-	return book, true
+	return nil
 }
-func (libe *Library) ListBooks() {
-	if len(libe.Books) == 0 {
-		fmt.Println("Nothing here.")
-		return
-	}
+func (libe *Library) ListBooks() []Book {
+	var lisa []Book
 	for _, book := range libe.Books {
-		fmt.Println("Id:", book.Id, ", Title:", book.Title, ", Author:", book.Author, ", IsBorrowed:", book.IsBorrowed)
+		if !book.IsBorrowed {
+			lisa = append(lisa, book)
+		}
 	}
+	return lisa
+}
+func (libe *Library) ReturnBook(id string) error {
+	book, ok := libe.Books[id]
+	if !ok {
+		return fmt.Errorf("book %s is not found", id)
+	}
+	if !book.IsBorrowed {
+		return fmt.Errorf("book %s is not borrowed", id)
+	}
+	book.IsBorrowed = false
+	libe.Books[id] = book
+	return nil
 }

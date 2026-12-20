@@ -1,11 +1,16 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"os"
 	"strconv"
+	"strings"
 
 	"github.com/PactusOs/Assignment1_OtegenBeymzhan/library"
 )
+
+var reader = bufio.NewReader(os.Stdin)
 
 func Menu() int {
 	for {
@@ -38,7 +43,7 @@ func LibMenu() int {
 		fmt.Println("0. Back")
 		var input string
 		var n int
-		fmt.Scanln(&input)
+		fmt.Fscanln(reader, &input)
 		var err error
 		n, err = strconv.Atoi(input)
 		if err == nil && (1 <= n && n <= 4) {
@@ -51,6 +56,58 @@ func LibMenu() int {
 	}
 }
 
+func BabylonLibrary(libe *library.Library) {
+	for {
+		var choice int
+		choice = LibMenu()
+		switch choice {
+		case 1:
+			var book library.Book
+			fmt.Print("ID: ")
+			book.ID = readLine()
+			fmt.Print("Title: ")
+			book.Title = readLine()
+			fmt.Print("Author: ")
+			book.Author = readLine()
+			err := libe.AddBook(book)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("The Book has been planted")
+			}
+		case 2:
+			var id string
+			fmt.Println("Id of Book:")
+			fmt.Scanln(&id)
+			err := libe.BorrowBook(id)
+			if err != nil {
+				fmt.Println(err)
+			} else {
+				fmt.Println("Book borrowed")
+			}
+
+		case 3:
+			fmt.Print("ID: ")
+			id := readLine()
+			err := libe.ReturnBook(id)
+			if err != nil {
+				fmt.Println("Error!", err)
+			} else {
+				fmt.Println("Book returned.")
+			}
+		case 4:
+			books := libe.ListBooks()
+			if len(books) == 0 {
+				fmt.Println("No available books(")
+			}
+			for _, book := range books {
+				fmt.Println("ID:", book.ID, "Title:", book.Title, "Author:", book.Author)
+			}
+		case 0:
+			return
+		}
+	}
+}
 func main() {
 	libe := library.NewLibrary()
 	for {
@@ -58,42 +115,15 @@ func main() {
 		choice = Menu()
 		switch choice {
 		case 1:
-			for {
-				libChoice := LibMenu()
-				switch libChoice {
-				case 1:
-					var book library.Book
-
-					fmt.Println("ID:")
-					fmt.Scanln(&book.Id)
-					fmt.Println("Title:")
-					fmt.Scanln(&book.Title)
-					fmt.Println("Author:")
-					fmt.Scanln(&book.Author)
-					libe.AddBook(book)
-					fmt.Println("The Book has been planted")
-
-				case 2:
-					var id string
-					fmt.Println("Id of Book:")
-					fmt.Scanln(&id)
-					_, ok := libe.BorrowBook(id)
-					if ok {
-						fmt.Println("The Book has been borrowed")
-					} else {
-						fmt.Println("No book found")
-					}
-
-				case 3:
-					fmt.Println("Return book")
-
-				case 4:
-					libe.ListBooks()
-
-				case 0:
-					return
-				}
-			}
+			BabylonLibrary(libe)
+		case 2, 3, 4:
+			fmt.Println(" ")
+		case 0:
+			return
 		}
 	}
+}
+func readLine() string {
+	line, _ := reader.ReadString('\n')
+	return strings.TrimSpace(line)
 }
