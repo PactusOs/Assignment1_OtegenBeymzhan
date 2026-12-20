@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/PactusOs/Assignment1_OtegenBeymzhan/library"
+	"github.com/PactusOs/Assignment1_OtegenBeymzhan/shapes"
 )
 
 var reader = bufio.NewReader(os.Stdin)
@@ -21,7 +22,7 @@ func Menu() int {
 		fmt.Println("0. Back")
 		var input string
 		var n int
-		fmt.Scanln(&input)
+		input = readLine()
 		var err error
 		n, err = strconv.Atoi(input)
 		if err == nil && (1 <= n && n <= 4) {
@@ -43,7 +44,7 @@ func LibMenu() int {
 		fmt.Println("0. Back")
 		var input string
 		var n int
-		fmt.Fscanln(reader, &input)
+		input = readLine()
 		var err error
 		n, err = strconv.Atoi(input)
 		if err == nil && (1 <= n && n <= 4) {
@@ -56,7 +57,7 @@ func LibMenu() int {
 	}
 }
 
-func BabylonLibrary(libe *library.Library) {
+func MyLibrary(libe *library.Library) {
 	for {
 		var choice int
 		choice = LibMenu()
@@ -78,7 +79,7 @@ func BabylonLibrary(libe *library.Library) {
 		case 2:
 			var id string
 			fmt.Println("Id of Book:")
-			fmt.Scanln(&id)
+			readLine()
 			err := libe.BorrowBook(id)
 			if err != nil {
 				fmt.Println(err)
@@ -93,12 +94,13 @@ func BabylonLibrary(libe *library.Library) {
 			if err != nil {
 				fmt.Println("Error!", err)
 			} else {
-				fmt.Println("Book returned.")
+				fmt.Println("book returned.")
 			}
 		case 4:
-			books := libe.ListBooks()
+			books := libe.ListAvailableBooks()
 			if len(books) == 0 {
-				fmt.Println("No available books(")
+				fmt.Println("no available books(")
+				continue
 			}
 			for _, book := range books {
 				fmt.Println("ID:", book.ID, "Title:", book.Title, "Author:", book.Author)
@@ -115,8 +117,10 @@ func main() {
 		choice = Menu()
 		switch choice {
 		case 1:
-			BabylonLibrary(libe)
-		case 2, 3, 4:
+			MyLibrary(libe)
+		case 2:
+			shapes.PrintShapes()
+		case 3, 4:
 			fmt.Println(" ")
 		case 0:
 			return

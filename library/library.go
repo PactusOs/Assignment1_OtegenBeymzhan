@@ -19,7 +19,7 @@ func NewLibrary() *Library {
 }
 func (libe *Library) AddBook(book Book) error {
 	if _, exists := libe.Books[book.ID]; exists {
-		return fmt.Errorf("Book with id %s already exists", book.ID)
+		return fmt.Errorf("book with id %s already exists", book.ID)
 	}
 	libe.Books[book.ID] = book
 	return nil
@@ -27,7 +27,7 @@ func (libe *Library) AddBook(book Book) error {
 func (libe *Library) BorrowBook(id string) error {
 	book, ok := libe.Books[id]
 	if !ok {
-		return fmt.Errorf("No books %s found", id)
+		return fmt.Errorf("no books %s found", id)
 	}
 	if book.IsBorrowed {
 		return fmt.Errorf("the book %s already taken", id)
@@ -36,7 +36,7 @@ func (libe *Library) BorrowBook(id string) error {
 	libe.Books[id] = book
 	return nil
 }
-func (libe *Library) ListBooks() []Book {
+func (libe *Library) ListAvailableBooks() []Book {
 	var lisa []Book
 	for _, book := range libe.Books {
 		if !book.IsBorrowed {
