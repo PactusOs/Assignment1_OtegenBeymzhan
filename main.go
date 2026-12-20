@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/PactusOs/Assignment1_OtegenBeymzhan/bank"
 	"github.com/PactusOs/Assignment1_OtegenBeymzhan/company"
 	"github.com/PactusOs/Assignment1_OtegenBeymzhan/library"
 	"github.com/PactusOs/Assignment1_OtegenBeymzhan/shapes"
@@ -16,7 +17,7 @@ var reader = bufio.NewReader(os.Stdin)
 
 func Menu() int {
 	for {
-		fmt.Println("1. Library")
+		fmt.Println("\n1. Library")
 		fmt.Println("2. Shapes")
 		fmt.Println("3. Company")
 		fmt.Println("4. Bank")
@@ -38,7 +39,7 @@ func Menu() int {
 }
 func LibMenu() int {
 	for {
-		fmt.Println("1. Add Book")
+		fmt.Println("\n1. Add Book")
 		fmt.Println("2. Borrow")
 		fmt.Println("3. Return")
 		fmt.Println("4. List Avaible")
@@ -58,6 +59,36 @@ func LibMenu() int {
 	}
 }
 
+func BankMenu() int {
+	for {
+		fmt.Println("\n1. Deposit")
+		fmt.Println("2. Withdraw")
+		fmt.Println("3. Balance")
+		fmt.Println("4. Transaction history")
+		fmt.Println("0. Back")
+		var input string
+		var n int
+		input = readLine()
+		var err error
+		n, err = strconv.Atoi(input)
+		if err == nil && (1 <= n && n <= 4) {
+			return n
+		}
+		if err == nil && n == 0 {
+			return 0
+		}
+		fmt.Println("Invalid choice.")
+	}
+}
+func readAmount() (float64, bool) {
+	fmt.Print("Amount: ")
+	amount, err := strconv.ParseFloat(readLine(), 64)
+	if err != nil {
+		fmt.Println("PLEASE ENTER NUMBER")
+		return 0, false
+	}
+	return amount, true
+}
 func MyLibrary(libe *library.Library) {
 	for {
 		var choice int
@@ -80,7 +111,7 @@ func MyLibrary(libe *library.Library) {
 		case 2:
 			var id string
 			fmt.Println("Id of Book:")
-			readLine()
+			id = readLine()
 			err := libe.BorrowBook(id)
 			if err != nil {
 				fmt.Println(err)
@@ -111,8 +142,47 @@ func MyLibrary(libe *library.Library) {
 		}
 	}
 }
+func MyBank(acc *bank.BankAccount) {
+	for {
+		switch BankMenu() {
+		case 1:
+			amount, ok := readAmount()
+			if !ok {
+				continue
+			}
+			if err := acc.Deposit(amount); err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Printf("Deposited %.2f.\n", amount)
+			}
+		case 2:
+			amount, ok := readAmount()
+			if !ok {
+				continue
+			}
+			if err := acc.Withdraw(amount); err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Printf("Withdrew %.2f.\n", amount)
+			}
+		case 3:
+			fmt.Printf("Balance: %.2f\n", acc.GetBalance())
+		case 4:
+			if len(acc.Transactions) == 0 {
+				fmt.Println("No transactions yet.")
+				continue
+			}
+			for i, t := range acc.Transactions {
+				fmt.Printf("%d. %s %.2f\n", i+1, t.Type, t.Amount)
+			}
+		case 0:
+			return
+		}
+	}
+}
 func main() {
 	libe := library.NewLibrary()
+	acc := bank.NewestBankAccount("1001", "Beymzhan Otegen")
 	for {
 		var choice int
 		choice = Menu()
@@ -124,7 +194,7 @@ func main() {
 		case 3:
 			company.MyCompany()
 		case 4:
-			fmt.Println(" ")
+			MyBank(acc)
 		case 0:
 			return
 		}
